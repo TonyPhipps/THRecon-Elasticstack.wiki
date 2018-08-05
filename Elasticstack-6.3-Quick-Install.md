@@ -133,7 +133,7 @@ sudo apt-get install -y logstash
 ```
 
 #### Configure output
-Copy threcon.conf to /etc/logstash/conf.d/threcon.conf
+Copy [threcon.conf](https://github.com/TonyPhipps/THRecon-Elasticstack/blob/master/Elasticstack6.3/threcon.conf) to /etc/logstash/conf.d/threcon.conf
 
 #### Configure Logstash to run on startup and restart
 ```
@@ -165,6 +165,8 @@ filebeat.config.inputs:
 output.logstash:
   hosts: ["localhost:31337"]
 ```
+
+Copy [threcon.yml](https://github.com/TonyPhipps/THRecon-Elasticstack/blob/master/Elasticstack6.3/threcon.yml) to /etc/logstash/configs/threcon.yml
 
 Configure Filebeat to run on startup and restart
 ```
