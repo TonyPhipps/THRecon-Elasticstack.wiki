@@ -72,7 +72,8 @@ After a minute, verify listening on port 5601
 netstat -plntu
 ```
 
-### Install Nginx and Apache
+### Install Nginx
+(this can be skipped if you don't care to authenticate, i.e. in a lab environment)
 ```
 sudo apt-get install -y nginx apache2-utils
 ```
