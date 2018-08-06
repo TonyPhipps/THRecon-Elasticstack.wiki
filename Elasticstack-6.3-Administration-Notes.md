@@ -20,7 +20,7 @@ If Kibana is giving this error on some fields, you may have modified the fields 
 
 ### Removing Indexes
 Sometimes data doesn't ingest right and you just want to purge the index and reuse the name.
-Remove index from Kibana via the web interface first, then remove from Elasticstack:
+Remove index from Kibana via the web interface first, then remove from Elasticstack via web request:
 ```
 curl -XDELETE localhost:9200/index/type/documentID
 ````
