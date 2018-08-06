@@ -17,3 +17,11 @@ This is helpful when determining if stack services are listening properly.
 If Kibana is giving this error on some fields, you may have modified the fields in somewhere else in the chain (beats, logstash, elastic, etc)
 
 `Kibana > Management > Select Index > Click Refresh Fields button in top right`
+
+### Removing Data
+Remove index from Kibana via the web interface first, then remove from Elasticstack:
+```
+curl -XDELETE localhost:9200/index/type/documentID
+````
+So `curl -XDELETE localhost:9200/logstash-bro` would remove the entire index
+and `curl -XDELETE localhost:9200/windows*` would remove any index starting with windows
