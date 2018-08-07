@@ -1,6 +1,4 @@
-### Work in progress
-
-
+This guide was written while building the Elasticstack on Xubuntu 18.04.1.
 
 ### Install Java
 ```
