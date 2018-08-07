@@ -6,7 +6,15 @@ This is helpful when determining if stack services are listening properly.
 `netstat -plntu`
 
 ### Monitor Filebeat
-`tail -f /var/log/filebeat/filebeat`
+
+```
+tail -f /var/log/filebeat/filebeat
+```
+
+OR.... run a single instance with INFO and ERROR sent straight to console
+```
+/usr/bin/filebeat -e -v
+```
 
 ### Monitor Logstash
 `tail -f /var/log/logstash/logstash-plain.log`

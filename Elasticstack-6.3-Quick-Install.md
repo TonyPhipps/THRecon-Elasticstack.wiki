@@ -159,6 +159,8 @@ Add:
 filebeat.config.inputs:
   enabled: true
   path: configs/*.yml
+  reload.enabled: true
+  reload.period: 10s
   
 #========================= Logstash Outputs ================================
 output.logstash:
@@ -167,12 +169,23 @@ output.logstash:
 
 Copy [threcon.yml](https://github.com/TonyPhipps/THRecon-Elasticstack/blob/master/Elasticstack6.3/threcon.yml) to /etc/logstash/configs/threcon.yml
 
-Configure Filebeat to run on startup and restart
+### Configure Filebeat to run on startup and restart
 ```
 sudo update-rc.d filebeat defaults 95 10
 sudo -i service filebeat restart
 ```
 
-Sources
+#### Configuring filebeat with a VM Shared Folder
+Create a symlink:
+```
+ln -s /mnt/hgfs/vm-share /var/log/threcon
+```
+Add this to filebeat.yml in the filebeat.inputs: section
+```
+  symlinks: true
+```
+
+### Sources
 * https://www.elastic.co/guide/en/elastic-stack/current/installing-elastic-stack.html
 * https://www.howtoforge.com/tutorial/ubuntu-elastic-stack/
+
